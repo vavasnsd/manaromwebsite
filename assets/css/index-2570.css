@@ -1747,3 +1747,127 @@ body{margin:0;} /* ลบขอบขาว 8px ที่เบราว์เ�
   html[lang="th"] .h25-age li:nth-child(2) .h25-age__card{aspect-ratio:auto;height:132px;}
   html[lang="th"] .h25-age__label{padding:8px 0 0 12px;border-radius:0 28px 0 var(--r);}
 }
+
+
+/* ---------- คืนลูกเล่นแตะ/ชี้ ในจอ ≤1199px หน้าไทย ---------- */
+@media (max-width:1199px){
+  @media (hover:hover){
+    html[lang="th"] .h25-hero__card:hover{background:var(--white);box-shadow:0 16px 30px -10px rgba(17,60,128,.35);}
+    html[lang="th"] .h25-age .h25-age__card:hover{box-shadow:0 22px 36px -20px rgba(17,60,128,.45);}
+    html[lang="th"] .h25-svc .h25-pill:hover{border-color:transparent;color:var(--navy-700);}
+    html[lang="th"] .h25-appt .h25-appt__tel--navy:hover{background:var(--navy-700-hover);}
+    html[lang="th"] .h25-appt .h25-appt__tel--beige:hover{background:var(--beige-400-hover);}
+  }
+  html[lang="th"] .h25-hero__card.is-pressed,
+  html[lang="th"] .h25-hero__card:active{background:var(--white);}
+  html[lang="th"] .h25-svc .h25-pill.is-pressed,
+  html[lang="th"] .h25-svc .h25-pill:active{border-color:transparent;color:var(--navy-700);}
+  html[lang="th"] .h25-appt .h25-appt__tel--navy.is-pressed,
+  html[lang="th"] .h25-appt .h25-appt__tel--navy:active{background:var(--navy-700-hover);}
+  html[lang="th"] .h25-appt .h25-appt__tel--beige.is-pressed,
+  html[lang="th"] .h25-appt .h25-appt__tel--beige:active{background:var(--beige-400-hover);}
+}
+
+/* ---------- หัวเว็บหดตอนเลื่อน + สไลด์แรกซูม (≤1199px หน้าไทย) ---------- */
+@media (max-width:1199px){
+  html[lang="th"] .h25-header .h25-topbar .h25-wrap,
+  html[lang="th"] .h25-logo,
+  html[lang="th"] .h25-logo img,
+  html[lang="th"] .h25-header .h25-iconbtn,
+  html[lang="th"] .h25-header .h25-burger,
+  html[lang="th"] .h25-header .h25-topbar .h25-lang,
+  html[lang="th"] .h25-header .h25-topbar .h25-lang a{transition:all .25s ease;}
+  html[lang="th"] .h25-header.is-stuck{--hd:64px;--btn:37px;}
+  html[lang="th"] .h25-header.is-stuck .h25-logo{padding:10px 22px 10px 14px;}
+  html[lang="th"] .h25-header.is-stuck .h25-logo img{width:112px;}
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-lang a{width:30px;height:30px;font-size:12px;}
+  @starting-style{
+    html[lang="th"] .h25-hero__slide.is-active .h25-hero__media img{transform:scale(1.01);}
+  }
+}
+@media (min-width:768px) and (max-width:1199px){
+  html[lang="th"] .h25-header.is-stuck{--hd:76px;--btn:44px;}
+  html[lang="th"] .h25-header.is-stuck .h25-logo{padding:13px 30px 13px 26px;}
+  html[lang="th"] .h25-header.is-stuck .h25-logo img{width:140px;}
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-lang a{width:36px;height:36px;font-size:13px;}
+}
+
+/* ---------- ขนาดมือถือ (≤767px) สัดส่วนตามแบบ: ทุกเครื่องเล็กใหญ่เท่ากัน ---------- */
+@media (max-width:767px){
+  html[lang="th"]{--u:calc(min(100vw,500px) / 524);--gx:calc(24 * var(--u));--hd:calc(95 * var(--u));--btn:calc(56 * var(--u));}
+
+  html[lang="th"] .h25-logo,
+  html[lang="th"] .h25-header.is-stuck .h25-logo{width:calc(226 * var(--u));padding:calc(16 * var(--u)) calc(30 * var(--u)) calc(16 * var(--u)) calc(24 * var(--u));border-radius:0 0 calc(54 * var(--u)) 0;}
+  html[lang="th"] .h25-logo img{width:calc(170 * var(--u));}
+  html[lang="th"] .h25-header .h25-topbar .h25-lang a,
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-lang a{width:calc(46 * var(--u));height:calc(46 * var(--u));}
+  html[lang="th"] .h25-header.is-stuck{--hd:calc(86 * var(--u));--btn:calc(50 * var(--u));}
+  html[lang="th"] .h25-header.is-stuck .h25-logo{padding-block:calc(13 * var(--u));}
+  html[lang="th"] .h25-header.is-stuck .h25-logo img{width:calc(150 * var(--u));}
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-lang a{width:calc(40 * var(--u));height:calc(40 * var(--u));}
+
+  html[lang="th"] .h25-hero__wrap,
+  html[lang="th"] .h25-svc__wrap{max-width:500px;margin-inline:auto;}
+  html[lang="th"] .h25-hero__wrap{padding-top:calc(31 * var(--u));padding-bottom:calc(39 * var(--u));}
+  html[lang="th"] .h25-hero__title{font-size:calc(24 * var(--u));}
+  html[lang="th"] .h25-hero__lead{font-size:calc(18 * var(--u));line-height:1.5;}
+  html[lang="th"] .h25-hero__slider{margin-top:calc(29 * var(--u));border-radius:calc(18 * var(--u));}
+  html[lang="th"] .h25-hero__cards{gap:calc(14 * var(--u)) calc(12 * var(--u));margin-top:calc(36 * var(--u));}
+  html[lang="th"] .h25-hero__card{min-height:calc(180 * var(--u));padding:calc(22 * var(--u)) calc(23 * var(--u)) calc(20 * var(--u));border-radius:calc(18 * var(--u));}
+  html[lang="th"] .h25-hero__label{font-size:calc(24 * var(--u));line-height:1.18;}
+  html[lang="th"] .h25-hero__icon{height:calc(66 * var(--u));max-width:calc(96 * var(--u));}
+  html[lang="th"] .h25-hero__go{width:calc(50 * var(--u));height:calc(50 * var(--u));right:calc(17 * var(--u));bottom:calc(20 * var(--u));}
+  html[lang="th"] .h25-hero__secret{margin-top:calc(42 * var(--u));font-size:calc(18 * var(--u));}
+
+  html[lang="th"] .h25-svc__wrap{padding:calc(29 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u));}
+  html[lang="th"] .h25-svc__box{border-radius:calc(54 * var(--u));}
+  html[lang="th"] .h25-svc__title{font-size:calc(39 * var(--u));line-height:1.25;}
+  html[lang="th"] .h25-svc .h25-svc__types{margin-top:calc(23 * var(--u));}
+  html[lang="th"] .h25-svc__type{gap:calc(10 * var(--u));}
+  html[lang="th"] .h25-svc__ring{width:calc(81 * var(--u));height:calc(81 * var(--u));}
+  html[lang="th"] .h25-svc__tname{font-size:calc(21 * var(--u));}
+
+  html[lang="th"] .h25-svc .h25-age{--age-w:calc(235 * var(--u));--tr:calc(70 * var(--u));--r:calc(18 * var(--u));--lw:calc(148 * var(--u));--lh:calc(67 * var(--u));gap:calc(11 * var(--u)) calc(14 * var(--u));margin-top:calc(36 * var(--u));}
+  html[lang="th"] .h25-svc .h25-age li,
+  html[lang="th"] .h25-svc .h25-age li:nth-child(-n+2){--tr:calc(70 * var(--u));}
+  html[lang="th"] .h25-svc .h25-age li.h25-age__intro,
+  html[lang="th"] .h25-svc .h25-age .h25-age__card,
+  html[lang="th"] .h25-svc .h25-age li:nth-child(2) .h25-age__card{height:calc(176 * var(--u));}
+  html[lang="th"] .h25-svc .h25-age li.h25-age__intro{padding-left:calc(37 * var(--u));gap:calc(8 * var(--u));}
+  html[lang="th"] .h25-age__intro-t{font-size:calc(36 * var(--u));line-height:1.12;}
+  html[lang="th"] .h25-age__intro-s{margin-left:calc(38 * var(--u));padding-left:calc(6 * var(--u));font-size:calc(15.5 * var(--u));}
+  html[lang="th"] .h25-svc .h25-age__label{padding:calc(12 * var(--u)) 0 0 calc(18 * var(--u));border-radius:0 calc(40 * var(--u)) 0 var(--r);}
+  html[lang="th"] .h25-age__pre{font-size:calc(16 * var(--u));}
+  html[lang="th"] .h25-age__name{font-size:calc(21 * var(--u));}
+
+  html[lang="th"] .h25-svc__groups{margin-top:calc(38 * var(--u));gap:calc(29 * var(--u));padding-inline:calc(2 * var(--u));}
+  html[lang="th"] .h25-svc .h25-svc__group .h25-svc__sub{font-size:calc(29 * var(--u));line-height:1.3;margin-bottom:calc(18 * var(--u));}
+  html[lang="th"] .h25-svc .h25-svc__panel,
+  html[lang="th"] .h25-svc .h25-svc__group--special .h25-svc__panel{gap:calc(11 * var(--u));}
+  html[lang="th"] .h25-svc .h25-pill{min-height:calc(58 * var(--u));padding:0 calc(16 * var(--u)) 0 calc(18 * var(--u));border-radius:calc(16 * var(--u));font-size:calc(20 * var(--u));}
+
+  html[lang="th"] .h25-appt{margin-top:calc(55 * var(--u));}
+  html[lang="th"] .h25-appt__title{font-size:calc(22 * var(--u));gap:calc(8 * var(--u));}
+  html[lang="th"] .h25-appt__ico{width:calc(44 * var(--u));height:calc(45 * var(--u));}
+  html[lang="th"] .h25-appt__row{gap:calc(8 * var(--u));margin-top:calc(6 * var(--u));padding-inline:calc(16 * var(--u));}
+  html[lang="th"] .h25-svc .h25-appt__tel{height:calc(72 * var(--u));border-radius:calc(16 * var(--u));font-size:calc(26 * var(--u));}
+}
+@media (max-width:767px){
+  html[lang="th"] .h25-header .h25-iconbtn svg,
+  html[lang="th"] .h25-header.is-stuck .h25-iconbtn svg{width:calc(27 * var(--u));height:calc(27 * var(--u));}
+  html[lang="th"] .h25-pill::after{font-size:calc(30 * var(--u));}
+}
+
+/* ---------- ไอคอนการบริการ: ไม่มีวงขาว เส้นวงเดียว เตียงลายเส้น ตามแบบ (≤1199px หน้าไทย) ---------- */
+@media (max-width:1199px){
+  html[lang="th"] .h25-svc__ring{background-color:transparent;box-shadow:inset 0 0 0 calc(3.5 * var(--u,1px)) #3AA8F5;overflow:hidden;}
+  html[lang="th"] .h25-svc .h25-svc__ring .h25-svc__ico{width:63%;height:auto;max-width:none;max-height:none;overflow:visible;}
+  html[lang="th"] .h25-svc a[href="service-opd.html"] .h25-svc__ico{width:84%;translate:0 8%;}
+  html[lang="th"] .h25-svc a[href="service-ipd.html"] .h25-svc__ico{width:62%;}
+  html[lang="th"] .h25-svc a[href="service-ipd.html"] .h25-svc__ico path:not(:nth-child(2)){fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;}
+}
+@media (min-width:768px) and (max-width:1199px){
+  html[lang="th"] .h25-svc__ring{box-shadow:inset 0 0 0 3px #3AA8F5;}
+}
+
+@media (max-width:1199px){html[lang="th"] .h25-svc__tname{font-weight:600;}}

@@ -1398,3 +1398,352 @@ body{margin:0;} /* ลบขอบขาว 8px ที่เบราว์เ�
   [data-lang="en"] .h25-pill{height:auto;min-height:44px;padding-top:6px;padding-bottom:6px;}
   [data-lang="en"] .h25-pill span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3;}
 }
+
+/* ===================================================================
+   มือถือ + iPad (≤1199px) หน้าไทย — ตาม MOBILE-IPAD.md (22 ธ.ค. 2569)
+   ทุกกฎอยู่ใต้ html[lang="th"] → en/index.html (ใช้ไฟล์นี้ร่วมกัน) ไม่เปลี่ยน · เดสก์ท็อป ≥1200px ไม่แตะ
+   =================================================================== */
+.h25-hero__t-pc{display:contents;}
+.h25-hero__t-sm,.h25-hero__lead,.h25-hero__secret,.h25-age__intro{display:none;}
+
+@media (max-width:1199px){
+  html[lang="th"]{
+    --gx:16px;            /* ขอบซ้ายขวา */
+    --hd:72px;            /* ความสูงแถบหัวเว็บ */
+    --btn:44px;           /* ปุ่มวงกลมหัวเว็บ */
+    --bg-section:#E8F7FE;
+    --gold-text:#A88B69;
+    --blue:#0055A7;
+  }
+  html[lang="th"] .h25-hero__t-pc{display:none;}
+  html[lang="th"] .h25-hero__t-sm{display:inline;}
+  html[lang="th"] .h25-hero__lead{display:block;}
+  html[lang="th"] .h25-hero__secret{display:block;}
+  html[lang="th"] .h25-age li.h25-age__intro{display:flex;}
+
+  /* ---------- หัวเว็บ: โลโก้ | 🔍 TH/EN ☰ ---------- */
+  html[lang="th"] .h25-nav,
+  html[lang="th"] .h25-phone,
+  html[lang="th"] .h25-book,
+  html[lang="th"] .h25-search{display:none;}
+  html[lang="th"] .h25-header .h25-topbar .h25-wrap,
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-wrap{
+    min-height:var(--hd);padding:0 var(--gx) 0 0;gap:8px;align-items:center;justify-content:flex-end;
+  }
+  html[lang="th"] .h25-logo,
+  html[lang="th"] .h25-header.is-stuck .h25-logo{
+    position:static;align-self:stretch;flex:none;width:auto;height:auto;margin-right:auto;
+    padding:12px 26px 12px 16px;border-radius:0 0 36px 0;box-shadow:0 10px 22px -14px rgba(5,49,71,.45);
+  }
+  html[lang="th"] .h25-logo img,
+  html[lang="th"] .h25-header.is-stuck .h25-logo img{width:128px;}
+  html[lang="th"] .h25-header .h25-iconbtn,
+  html[lang="th"] .h25-header .h25-burger,
+  html[lang="th"] .h25-header.is-stuck .h25-iconbtn,
+  html[lang="th"] .h25-header.is-stuck .h25-burger{display:flex;flex:none;width:var(--btn);height:var(--btn);margin-left:0;}
+  html[lang="th"] .h25-header.is-stuck .h25-iconbtn svg{width:20px;height:20px;}
+  html[lang="th"] .h25-header.is-stuck .h25-burger{gap:5px;}
+  html[lang="th"] .h25-header.is-stuck .h25-burger span,
+  html[lang="th"] .h25-header.is-stuck .h25-burger::before,
+  html[lang="th"] .h25-header.is-stuck .h25-burger::after{width:18px;}
+  html[lang="th"] .h25-header .h25-topbar .h25-lang,
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-lang{height:var(--btn);padding:4px;gap:0;flex:none;}
+  html[lang="th"] .h25-header .h25-topbar .h25-lang a,
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-lang a{width:36px;height:36px;font-size:13px;}
+  html[lang="th"] .h25-search.is-mobile-open{
+    display:block;position:fixed;top:var(--hd);left:0;right:0;max-width:none;padding:12px var(--gx);background:var(--sky-500);z-index:150;
+  }
+
+  /* ---------- ส่วนบนสุด + สไลด์ + เมนูด่วน ---------- */
+  html[lang="th"] .h25-hero__wrap{
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,auto);column-gap:0;row-gap:0;
+    grid-template-areas:"intro" "slider" "cards" "note";
+    padding:20px var(--gx) 28px;
+  }
+  html[lang="th"] .h25-hero__intro{grid-area:intro;height:auto;padding:0;align-self:auto;z-index:auto;pointer-events:auto;text-align:center;}
+  html[lang="th"] .h25-hero__title{
+    width:auto;max-width:none;margin:0;padding:0;border-radius:0;background:none;
+    -webkit-backdrop-filter:none;backdrop-filter:none;white-space:normal;
+    color:var(--white);font:700 clamp(20px,5.6vw,22px)/1.3 "Noto Sans Thai",sans-serif;
+    text-shadow:0 1px 10px rgba(17,60,128,.4);
+  }
+  html[lang="th"] .h25-hero__lead{
+    max-width:32em;margin:6px auto 0;color:var(--white);font:400 clamp(13px,3.8vw,15px)/1.65 "Noto Sans Thai",sans-serif;
+    text-shadow:0 1px 8px rgba(17,60,128,.4);
+  }
+
+  /* สไลด์: รูปกับจุดเท่านั้น · กรอบครีม */
+  html[lang="th"] .h25-hero__slider{
+    grid-area:slider;height:auto;min-height:0;aspect-ratio:4/3;margin-top:20px;
+    border-radius:16px;background:#F7F4ED;overflow:hidden;box-shadow:0 14px 30px -20px rgba(5,49,71,.5);
+  }
+  html[lang="th"] .h25-hero__track{inset:8px;border-radius:10px;overflow:hidden;}
+  html[lang="th"] .h25-hero__text{display:none;}
+  html[lang="th"] .h25-hero__dots{bottom:14px;gap:0;}
+  html[lang="th"] .h25-hero__dot{width:28px;height:44px;}
+  html[lang="th"] .h25-hero__dot[aria-selected="true"]{width:40px;}
+  html[lang="th"] .h25-hero__dot::before{box-shadow:0 1px 5px rgba(5,49,71,.55);}
+
+  /* เมนูด่วน 4 การ์ด */
+  html[lang="th"] .h25-hero__cards{
+    grid-area:cards;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px;
+  }
+  html[lang="th"] .h25-hero__card{
+    aspect-ratio:auto;min-height:150px;padding:16px 14px 14px;border-radius:24px;background:#E1F4FD;
+    box-shadow:0 0 0 1px rgba(0,192,243,.5),0 12px 24px -14px rgba(0,192,243,.6);
+  }
+  html[lang="th"] .h25-hero__card{align-items:flex-start;justify-content:space-between;text-align:left;gap:10px;}
+  html[lang="th"] .h25-hero__go{
+    display:flex;align-items:center;justify-content:center;position:absolute;border-radius:999px;background:var(--white);color:var(--navy-700);
+    box-shadow:0 6px 14px -8px rgba(5,49,71,.45);transition:background-color .3s var(--ease);
+  }
+  html[lang="th"] .h25-hero__go svg{width:18px;height:18px;}
+  html[lang="th"] .h25-hero__label{order:-1;}
+  html[lang="th"] .h25-hero__label{font:600 clamp(15px,4.1vw,16px)/1.3 "Noto Sans Thai",sans-serif;color:#58595B;}
+  html[lang="th"] .h25-hero__icon{width:auto;height:56px;max-width:72px;scale:none;}
+  html[lang="th"] .h25-hero__go{width:40px;height:40px;right:12px;bottom:12px;}
+  html[lang="th"] .h25-hero__secret{
+    grid-area:note;margin:20px 0 0;text-align:center;font:500 clamp(11px,3.1vw,12px)/1.5 "Noto Sans Thai",sans-serif;color:var(--gold-text);
+  }
+  html[lang="th"] .h25-hero__secret b{color:var(--navy-700);font-weight:700;}
+
+  /* ---------- การบริการ ---------- */
+  html[lang="th"] .h25-svc{background:linear-gradient(180deg,#AAE1F9 0 48px,var(--white) 48px);}
+  html[lang="th"] .h25-svc__box{background:var(--bg-section);border-radius:48px;}
+  html[lang="th"] .h25-svc__wrap{padding:28px var(--gx) 36px;}
+  html[lang="th"] .h25-svc__title{color:var(--blue);font:600 clamp(24px,6.7vw,26px)/1.4 "Noto Sans Thai",sans-serif;}
+  html[lang="th"] .h25-svc__title::after{width:140px;background:var(--blue);}
+  html[lang="th"] .h25-svc .h25-svc__types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:0;}
+  html[lang="th"] .h25-svc__type{flex-direction:column;gap:8px;text-align:center;}
+  html[lang="th"] .h25-svc__ring{width:56px;height:56px;}
+  html[lang="th"] .h25-svc__tname{color:var(--blue);font:500 clamp(13px,3.6vw,14px)/1.35 "Noto Sans Thai",sans-serif;white-space:nowrap;}
+
+  /* "ดูแลครบ ทุกช่วงวัย": หัวข้อเดิมคงไว้ให้โปรแกรมอ่านจอ/SEO แต่ซ่อนจากตา */
+  html[lang="th"] .h25-svc__types + .h25-svc__sub{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;
+  }
+  html[lang="th"] .h25-svc .h25-age{
+    --age-w:calc((100vw - 2 * var(--gx) - 12px) / 2);
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0 0;padding:0;overflow:visible;scroll-snap-type:none;
+  }
+  html[lang="th"] .h25-age li{display:block;min-width:0;}
+  html[lang="th"] .h25-age li:nth-child(-n+2){--tr:calc(var(--age-w) * .3);}
+  html[lang="th"] .h25-age__card{
+    display:block;height:100%;aspect-ratio:4/3;min-height:0;padding:0;gap:0;background:none;overflow:hidden;
+    border-radius:12px 12px 12px 12px;box-shadow:0 10px 24px -18px rgba(17,60,128,.4);
+  }
+  html[lang="th"] .h25-age li:nth-child(2) .h25-age__card{border-top-right-radius:var(--tr);}
+  html[lang="th"] .h25-age__card::after{content:none;}
+  html[lang="th"] .h25-age__card img{width:100%;height:100%;border-radius:0;object-fit:cover;object-position:50% 40%;}
+  html[lang="th"] .h25-age li:nth-child(2) .h25-age__card img{object-position:50% 40%;}
+  html[lang="th"] .h25-age__label{
+    position:absolute;left:0;bottom:0;flex:none;width:auto;max-width:calc(100% - 6px);height:auto;padding:10px 22px 9px 12px;
+    border-radius:0 28px 0 12px;background:linear-gradient(180deg,#33B6E8,#3CBFF0);color:var(--white);overflow:hidden;
+  }
+  html[lang="th"] .h25-age__label::before{display:block;}
+  html[lang="th"] .h25-age__pre{color:var(--white);font:500 clamp(11px,3vw,12px)/1.3 "Noto Sans Thai",sans-serif;}
+  html[lang="th"] .h25-age__name{margin:0;color:var(--white);font:600 clamp(15px,4.1vw,16px)/1.3 "Noto Sans Thai",sans-serif;white-space:nowrap;}
+  html[lang="th"] .h25-age li.h25-age__intro{
+    flex-direction:column;justify-content:center;gap:10px;aspect-ratio:4/3;padding:14px 14px 14px 16px;
+    border-radius:12px var(--tr) 12px 12px;background:linear-gradient(160deg,#2FB3EA,#1E9FD8);color:var(--white);
+  }
+  html[lang="th"] .h25-age__intro-t{margin:0;font:500 clamp(20px,5.8vw,24px)/1.25 "Noto Sans Thai",sans-serif;}
+  html[lang="th"] .h25-age__intro-s{margin:0;padding-left:8px;border-left:2px solid var(--white);font:400 clamp(11px,3vw,12px)/1.45 "Noto Sans Thai",sans-serif;}
+
+  /* ปุ่มบำบัด / เฉพาะทาง */
+  html[lang="th"] .h25-svc__groups{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px;}
+  html[lang="th"] .h25-svc .h25-svc__group .h25-svc__sub{
+    margin:0 0 12px;color:var(--blue);font:600 clamp(24px,6.7vw,26px)/1.4 "Noto Sans Thai",sans-serif;
+  }
+  html[lang="th"] .h25-svc .h25-svc__panel,
+  html[lang="th"] .h25-svc .h25-svc__group--special .h25-svc__panel{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:0;padding:0;border-radius:0;background:none;box-shadow:none;
+  }
+  html[lang="th"] .h25-svc .h25-svc__panel > li{display:flex;}
+  html[lang="th"] .h25-svc .h25-svc__panel > li > .h25-pill{flex:1 1 auto;}
+  html[lang="th"] .h25-pill{
+    justify-content:space-between;gap:6px;height:auto;min-height:52px;padding:6px 12px 6px 16px;border:0;border-radius:16px;
+    background:var(--white);box-shadow:0 8px 20px -12px rgba(17,60,128,.4);
+    font:500 clamp(13px,3.6vw,14px)/1.3 "Noto Sans Thai",sans-serif;text-align:left;
+  }
+  html[lang="th"] .h25-pill span{white-space:normal;overflow:visible;text-overflow:clip;}
+  html[lang="th"] .h25-pill::after{content:"›";flex:none;color:var(--blue);font:400 22px/1 "Noto Sans Thai",sans-serif;}
+
+  /* ---------- ชวนโทรนัดหมาย ---------- */
+  html[lang="th"] .h25-appt{margin-top:36px;}
+  html[lang="th"] .h25-appt__title{flex-wrap:wrap;gap:4px 10px;padding:0;font:600 clamp(17px,4.8vw,19px)/1.4 "Noto Sans Thai",sans-serif;text-align:center;}
+  html[lang="th"] .h25-appt__ico{width:40px;height:41px;margin-top:0;color:var(--beige-400);}
+  html[lang="th"] .h25-appt__new{color:var(--gold-text);}
+  html[lang="th"] .h25-appt__call{color:var(--navy-700);font-weight:700;}
+  html[lang="th"] .h25-appt__row::before,html[lang="th"] .h25-appt__row::after{display:none;}
+  html[lang="th"] .h25-appt__row{flex-direction:row;gap:8px;margin-top:16px;}
+  html[lang="th"] .h25-appt__tel{flex:1 1 0;width:auto;max-width:none;height:52px;border-radius:16px;font:700 clamp(16px,4.6vw,18px)/1 "Noto Sans Thai",sans-serif;}
+  html[lang="th"] .h25-appt__tel--navy{background:var(--navy-700);}
+  html[lang="th"] .h25-appt__tel--beige{background:var(--beige-400);}
+}
+
+/* iPad แนวตั้ง 768–1023 · เนื้อหากว้างสูงสุด 720 */
+@media (min-width:768px) and (max-width:1199px){
+  html[lang="th"]{--gx:max(32px,calc((100vw - 720px) / 2));--hd:88px;--btn:52px;}
+  html[lang="th"] .h25-header .h25-topbar .h25-wrap,
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-wrap{gap:12px;}
+  html[lang="th"] .h25-logo,
+  html[lang="th"] .h25-header.is-stuck .h25-logo{padding:16px 36px 16px 32px;border-radius:0 0 48px 0;}
+  html[lang="th"] .h25-logo img,
+  html[lang="th"] .h25-header.is-stuck .h25-logo img{width:164px;}
+  html[lang="th"] .h25-header .h25-topbar .h25-lang a,
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-lang a{width:44px;height:44px;font-size:15px;}
+  html[lang="th"] .h25-header .h25-iconbtn svg{width:22px;height:22px;}
+
+  html[lang="th"] .h25-hero__wrap{padding-top:28px;padding-bottom:40px;}
+  html[lang="th"] .h25-hero__title{font-size:28px;}
+  html[lang="th"] .h25-hero__lead{margin-top:10px;font-size:clamp(16px,2.2vw,18px);}
+  html[lang="th"] .h25-hero__slider{aspect-ratio:16/9;margin-top:28px;border-radius:20px;}
+  html[lang="th"] .h25-hero__track{inset:10px;border-radius:12px;}
+  html[lang="th"] .h25-hero__cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;}
+  html[lang="th"] .h25-hero__card{min-height:176px;padding:18px 14px 16px;}
+  html[lang="th"] .h25-hero__label{font-size:18px;}
+  html[lang="th"] .h25-hero__icon{height:64px;max-width:84px;}
+  html[lang="th"] .h25-hero__secret{margin-top:24px;font-size:14px;}
+
+  html[lang="th"] .h25-svc{background:linear-gradient(180deg,#AAE1F9 0 80px,var(--white) 80px);}
+  html[lang="th"] .h25-svc__box{border-radius:80px;}
+  html[lang="th"] .h25-svc__wrap{padding:44px var(--gx) 52px;}
+  html[lang="th"] .h25-svc__title{font-size:32px;}
+  html[lang="th"] .h25-svc__title::after{width:180px;}
+  html[lang="th"] .h25-svc .h25-svc__types{margin-top:28px;gap:16px;}
+  html[lang="th"] .h25-svc__ring{width:72px;height:72px;}
+  html[lang="th"] .h25-svc__ico{max-width:46px;max-height:42px;}
+  html[lang="th"] .h25-svc__tname{font-size:16px;}
+  html[lang="th"] .h25-svc .h25-age{--age-w:calc((min(720px,100vw - 2 * var(--gx)) - 16px) / 2);gap:16px;margin-top:36px;}
+  html[lang="th"] .h25-age__card{border-radius:16px;}
+  html[lang="th"] .h25-age__label{padding:14px 40px 12px 18px;border-radius:0 56px 0 16px;}
+  html[lang="th"] .h25-age__pre{font-size:14px;}
+  html[lang="th"] .h25-age__name{font-size:20px;}
+  html[lang="th"] .h25-age__intro{gap:14px;padding:22px 24px;border-radius:16px var(--tr) 16px 16px;}
+  html[lang="th"] .h25-age__intro-t{font-size:32px;}
+  html[lang="th"] .h25-age__intro-s{padding-left:12px;font-size:16px;}
+  html[lang="th"] .h25-svc__groups{gap:36px;margin-top:44px;}
+  html[lang="th"] .h25-svc .h25-svc__group .h25-svc__sub{margin-bottom:16px;font-size:32px;}
+  html[lang="th"] .h25-svc .h25-svc__panel,
+  html[lang="th"] .h25-svc .h25-svc__group--special .h25-svc__panel{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  html[lang="th"] .h25-svc__group--special li:last-child{grid-column:auto;}
+  html[lang="th"] .h25-pill{min-height:56px;padding:6px 14px 6px 20px;font-size:16px;}
+  html[lang="th"] .h25-appt{max-width:none;margin-top:48px;}
+  html[lang="th"] .h25-appt__title{font-size:24px;}
+  html[lang="th"] .h25-appt__ico{width:52px;height:53px;}
+  html[lang="th"] .h25-appt__row{max-width:560px;margin:20px auto 0;}
+  html[lang="th"] .h25-appt__tel{font-size:20px;}
+}
+
+/* iPad แนวนอน 1024–1199 · เนื้อหากว้างสูงสุด 960 */
+@media (min-width:1024px) and (max-width:1199px){
+  html[lang="th"]{--gx:max(40px,calc((100vw - 960px) / 2));}
+  html[lang="th"] .h25-hero__slider{aspect-ratio:21/9;}
+  html[lang="th"] .h25-hero__card{min-height:190px;}
+  html[lang="th"] .h25-svc .h25-age{--age-w:calc((min(960px,100vw - 2 * var(--gx)) - 16px) / 2);}
+}
+
+/* ===================================================================
+   รอบ 2 (MOBILE-FIX.md) — สีและการจัดวางตามภาพ design-mobile.jpg · หน้าไทย ≤1199px
+   =================================================================== */
+@media (max-width:1199px){
+  html[lang="th"] .h25-header{background:linear-gradient(180deg,#4ABDEB,#82D2F5);}
+  html[lang="th"] .h25-hero{background:linear-gradient(180deg,#59C2EF 0,#89D5F5 40%,#ABE1F9 75%);}
+  html[lang="th"] .h25-svc{background:linear-gradient(180deg,#ABE1F9 0 48px,var(--white) 48px);}
+  html[lang="th"] .h25-hero__title{text-shadow:none;}
+  html[lang="th"] .h25-hero__lead{color:#0D407F;text-shadow:none;}
+  html[lang="th"] .h25-hero__label{color:#565A5D;}
+  html[lang="th"] .h25-hero__card{background:#E1F3FD;box-shadow:0 8px 18px -10px rgba(0,150,220,.4);}
+  html[lang="th"] .h25-hero__secret{color:#A68C6B;}
+  html[lang="th"] .h25-hero__secret b{color:#123D81;}
+  html[lang="th"] .h25-svc__title{color:#39A9F5;width:fit-content;margin-inline:auto;}
+  html[lang="th"] .h25-svc__title::after{width:100%;background:#0055A5;}
+  html[lang="th"] .h25-svc__ring{color:#3AA8F5;box-shadow:inset 0 0 0 4px var(--white),inset 0 0 0 6px #3AA8F5;}
+  html[lang="th"] .h25-svc__tname{color:#3AA8F5;}
+  html[lang="th"] li.h25-age__intro,
+  html[lang="th"] .h25-age li.h25-age__intro{background:#3CC0F1;}
+  html[lang="th"] .h25-age__label{background:#3CC0F1;}
+  html[lang="th"] .h25-svc .h25-svc__group .h25-svc__sub{color:#258ED2;font-weight:500;}
+  html[lang="th"] .h25-pill{color:#565A5D;}
+  html[lang="th"] .p2570 .h25-pill,.p2570 html[lang="th"] .h25-pill{color:#565A5D;}
+  html[lang="th"] .h25-pill::after{color:#3AA8F5;}
+  html[lang="th"] .h25-appt__new{color:#A68C6B;}
+  html[lang="th"] .h25-appt__call{color:#123D81;}
+}
+
+@media (max-width:767px){
+  html[lang="th"]{--hd:71px;--btn:42px;--gx:18px;}
+  html[lang="th"] .h25-logo,
+  html[lang="th"] .h25-header.is-stuck .h25-logo{width:169px;padding:12px 24px 12px 18px;border-radius:0 0 40px 0;}
+  html[lang="th"] .h25-logo img,
+  html[lang="th"] .h25-header.is-stuck .h25-logo img{width:127px;}
+  html[lang="th"] .h25-header .h25-topbar .h25-lang a,
+  html[lang="th"] .h25-header.is-stuck .h25-topbar .h25-lang a{width:34px;height:34px;}
+
+  html[lang="th"] .h25-hero__wrap{padding-top:16px;padding-bottom:32px;}
+  html[lang="th"] .h25-hero__title{font-size:18px;}
+  html[lang="th"] .h25-hero__lead{max-width:none;margin-top:4px;font-size:13px;line-height:20px;}
+  html[lang="th"] .h25-hero__slider{margin-top:18px;border-radius:13px;}
+  html[lang="th"] .h25-hero__track{inset:8px;border-radius:9px;}
+  html[lang="th"] .h25-hero__cards{gap:10px;margin-top:16px;}
+  html[lang="th"] .h25-hero__card{min-height:134px;padding:22px 18px 14px;border-radius:13px;}
+  html[lang="th"] .h25-hero__label{font-size:16px;line-height:1.3;font-weight:500;}
+  html[lang="th"] .h25-hero__icon{height:58px;}
+  html[lang="th"] .h25-hero__secret{margin-top:40px;font-size:13px;}
+  html[lang="th"] .h25-hero__secret b{font-weight:600;}
+
+  html[lang="th"] .h25-svc__box{border-radius:40px;}
+  html[lang="th"] .h25-svc__wrap{padding:24px 15px 33px;}
+  html[lang="th"] .h25-svc__title{font-size:25px;}
+  html[lang="th"] .h25-svc__ring{width:60px;height:60px;}
+  html[lang="th"] .h25-svc__type{gap:11px;}
+  html[lang="th"] .h25-svc__tname{font-size:14px;}
+  html[lang="th"] .h25-svc .h25-age{--age-w:175px;gap:10px;margin-top:29px;}
+  html[lang="th"] .h25-age li:nth-child(-n+2){--tr:52px;}
+  html[lang="th"] .h25-age__card{aspect-ratio:auto;height:132px;border-radius:13px;}
+  html[lang="th"] .h25-age li:nth-child(2) .h25-age__card{border-top-right-radius:52px;}
+  html[lang="th"] .h25-age__label{width:110px;height:50px;max-width:none;padding:8px 0 0 12px;border-radius:0 28px 0 13px;}
+  html[lang="th"] .h25-age__pre{font-size:11px;line-height:1.3;}
+  html[lang="th"] .h25-age__name{font-size:14px;}
+  html[lang="th"] .h25-age li.h25-age__intro,
+  html[lang="th"] .h25-age .h25-age__intro{aspect-ratio:auto;height:132px;padding:0 6px 0 28px;border-radius:13px 52px 13px 13px;}
+  html[lang="th"] .h25-age__intro-t{font-size:24px;line-height:29px;}
+  html[lang="th"] .h25-age__intro-s{margin-left:29px;padding-left:6px;font-size:12px;line-height:1.4;}
+
+  html[lang="th"] .h25-svc__groups{gap:40px;margin-top:40px;padding-inline:1px;}
+  html[lang="th"] .h25-svc .h25-svc__group .h25-svc__sub{margin-bottom:16px;font-size:20px;}
+  html[lang="th"] .h25-svc .h25-svc__panel,
+  html[lang="th"] .h25-svc .h25-svc__group--special .h25-svc__panel{gap:8px;}
+  html[lang="th"] .h25-pill{min-height:44px;padding:4px 12px 4px 14px;border-radius:12px;font-size:14px;}
+
+  html[lang="th"] .h25-appt{margin-top:40px;}
+  html[lang="th"] .h25-appt__title{flex-wrap:nowrap;gap:6px;font-size:13.5px;white-space:nowrap;}
+  html[lang="th"] .h25-appt__ico{width:32px;height:33px;}
+  html[lang="th"] .h25-appt__row{gap:6px;margin-top:12px;}
+  html[lang="th"] .h25-appt__tel{height:53px;border-radius:12px;font-size:18px;}
+}
+
+/* รอบ 3: การ์ดช่วงวัย 4 ใบ ขนาด/ทรง/ป้าย เหมือนกันทุกใบ (มุมขวาบนโค้งใหญ่ อีก 3 มุมโค้งเล็ก) */
+@media (max-width:1199px){
+  html[lang="th"] .h25-svc .h25-age{--r:16px;--tr:calc(var(--age-w) * .3);--lw:168px;--lh:72px;}
+  html[lang="th"] .h25-age li{--tr:inherit;}
+  html[lang="th"] .h25-age li,
+  html[lang="th"] .h25-age li:nth-child(-n+2){--tr:calc(var(--age-w) * .3);}
+  html[lang="th"] .h25-age li.h25-age__intro,
+  html[lang="th"] .h25-age .h25-age__card,
+  html[lang="th"] .h25-age li:nth-child(2) .h25-age__card{
+    width:100%;aspect-ratio:4/3;height:auto;min-height:0;border-radius:var(--r) var(--tr) var(--r) var(--r);
+  }
+  html[lang="th"] .h25-age__card img{border-radius:0;}
+  html[lang="th"] .h25-age__label{width:var(--lw);height:var(--lh);max-width:none;padding:12px 0 0 18px;border-radius:0 44px 0 var(--r);}
+}
+@media (max-width:767px){
+  html[lang="th"] .h25-svc .h25-age{--r:13px;--tr:52px;--lw:110px;--lh:50px;}
+  html[lang="th"] .h25-age li,
+  html[lang="th"] .h25-age li:nth-child(-n+2){--tr:52px;}
+  html[lang="th"] .h25-age li.h25-age__intro,
+  html[lang="th"] .h25-age .h25-age__card,
+  html[lang="th"] .h25-age li:nth-child(2) .h25-age__card{aspect-ratio:auto;height:132px;}
+  html[lang="th"] .h25-age__label{padding:8px 0 0 12px;border-radius:0 28px 0 var(--r);}
+}

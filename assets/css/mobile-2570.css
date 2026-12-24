@@ -70,9 +70,9 @@ h1.t,p.t{margin:0}
 .car::-webkit-scrollbar{display:none}
 .car::after{content:"";flex:0 0 calc(49 * var(--u))}
 .card{flex:0 0 calc(710 * var(--u));height:100%;background:var(--bg);border-radius:calc(50 * var(--u));scroll-snap-align:start;overflow:hidden;color:var(--ink)}
-.card>*{transition:opacity .3s}
+.card{transition:background-color .35s}.card>*{transition:opacity .45s ease}
 .card:not(.current){--bg:#D4EDFA!important;color:var(--ink)}
-.card:not(.current)>*{opacity:.35}
+.card:not(.current)>*{opacity:0}
 .pic{position:absolute;left:0;top:0;width:calc(264 * var(--u));height:100%;overflow:hidden;clip-path:circle(calc(589 * var(--u)) at calc(-325 * var(--u)) 50%)}
 .pic img{position:absolute;left:calc(var(--off) * var(--u));top:0;width:calc(334 * var(--u));max-width:none;height:calc(401 * var(--u));object-fit:cover}
 .bl .pic img{width:calc(300 * var(--u))}

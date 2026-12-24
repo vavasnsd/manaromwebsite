@@ -265,12 +265,22 @@ summary.pressed .plus{background:#D4EDFA}
 /* เลื่อนมาเจอแล้วโผล่ */
 .rv.in{animation:up .5s var(--ease) both}
 
-/* หัวเว็บเล็กตามลงมา */
-.mini{position:fixed;top:0;left:50%;width:min(100vw,480px);height:56px;z-index:14;display:flex;align-items:center;justify-content:space-between;background:rgba(70,186,235,.94);box-shadow:0 8px 20px -12px rgba(5,49,71,.55);translate:-50% -110%;visibility:hidden;transition:translate .35s var(--ease),visibility .35s}
-.mini.show{translate:-50% 0;visibility:visible}
-.mini-logo{align-self:stretch;display:flex;align-items:center;background:#fff;padding:0 22px 0 14px;border-radius:0 0 34px 0}
-.mini-logo img{width:128px}
-.mini-menu{align-self:stretch;width:58px;background:#113C80;color:#fff;font-size:24px}
+/* หัวเว็บตอนเลื่อนลง (ค่าตรงกับหน้าแรกตัวจริง) */
+.mini{position:fixed;top:0;left:50%;translate:-50% 0;width:min(100vw,480px);height:64px;z-index:14;display:flex;align-items:center;gap:8px;padding-right:18px;background:linear-gradient(#4ABDEB,#82D2F5);box-shadow:0 8px 24px -12px rgba(5,49,71,.35);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s}
+.mini.show{opacity:1;visibility:visible}
+.mini-logo{align-self:stretch;display:flex;align-items:center;margin-right:auto;width:168px;padding-left:18px;background:#fff;border-radius:0 0 40px 0;box-shadow:0 10px 22px -14px rgba(5,49,71,.45)}
+.mini-logo img{width:150px;transition:width .35s var(--ease)}
+.mini.show .mini-logo img{width:112px}
+.mini-ic,.mini .mini-ic.fx{position:relative;flex:none;width:37px;height:37px;border-radius:50%;background:#fff;color:#113C80;display:grid;place-items:center;box-shadow:0 8px 18px -8px rgba(5,49,71,.45)}
+.mini-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.mini-menu i,.mini-menu i::before,.mini-menu i::after{display:block;width:18px;height:2px;border-radius:2px;background:#113C80}
+.mini-menu i{position:relative}
+.mini-menu i::before,.mini-menu i::after{content:"";position:absolute;left:0;top:-7px}
+.mini-menu i::after{top:7px}
+.mini-lang{display:flex;padding:4px;background:#fff;border-radius:999px;box-shadow:0 10px 20px -14px rgba(5,49,71,.4)}
+.mini-lang a{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;background:#C2E1ED;color:#113C80}
+.mini-lang a.on{background:#3AA9F5;color:#fff}
+@media (max-width:359px){.mini-logo{width:132px;padding-left:10px}.mini.show .mini-logo img{width:100px}.mini{gap:6px;padding-right:10px}}
 
 /* น้องใจดี: ขยับแบบเว็บจริง + แผ่นเลื่อนขึ้นจากล่าง */
 .jd-main img{animation:jdbob 3.6s ease-in-out infinite}

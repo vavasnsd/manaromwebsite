@@ -162,10 +162,18 @@
 (function () {
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mini = document.createElement('div'); mini.className = 'mini';
-  mini.innerHTML = '<a class="mini-logo" href="#" aria-label="กลับขึ้นบน"><img src="assets/img/mobile-2570/logo.svg" alt="โรงพยาบาลมนารมย์"></a><button type="button" class="mini-menu" aria-label="เปิดเมนู">☰</button>';
+  mini.innerHTML = '<a class="mini-logo" href="#" aria-label="กลับขึ้นบน"><img src="assets/img/mobile-2570/logo.svg" alt="โรงพยาบาลมนารมย์"></a>' +
+    '<a class="mini-ic fx" href="knowledge.html" aria-label="ค้นหา"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>' +
+    '<div class="mini-lang"><a class="on" href="mobile-2570.html" lang="th">TH</a><a href="en/index.html" lang="en">EN</a></div>' +
+    '<button type="button" class="mini-ic mini-menu fx" aria-label="เปิดเมนู"><i></i></button>';
   document.body.appendChild(mini);
-  mini.querySelector('button').addEventListener('click', function () { document.querySelector('.menu').click(); });
-  addEventListener('scroll', function () { mini.classList.toggle('show', scrollY > 340); }, { passive: true });
+  Array.prototype.forEach.call(mini.querySelectorAll('.fx'), function (el) {
+    el.addEventListener('pointerdown', function () { el.classList.add('pressed'); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, function () { setTimeout(function () { el.classList.remove('pressed'); }, 250); }); });
+  });
+  mini.classList.toggle('show', scrollY > 12);
+  mini.querySelector('.mini-menu').addEventListener('click', function () { document.querySelector('.menu').click(); });
+  addEventListener('scroll', function () { mini.classList.toggle('show', scrollY > 12); }, { passive: true });
   if (calm || !Element.prototype.animate) return;
   Array.prototype.forEach.call(document.querySelectorAll('.faq details'), function (d) {
     var s = d.querySelector('summary'), anim;

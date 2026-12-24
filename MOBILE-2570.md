@@ -3,7 +3,7 @@
 วาวาโอเคเวอร์ชันนี้แล้ว · อ่านไฟล์นี้ก่อนแก้ `mobile-2570.html` ทุกครั้ง
 
 - ลิงก์: https://vavasnsd.github.io/manaromwebsite/mobile-2570.html?v=7
-- ย้อนกลับมาเวอร์ชันนี้: git tag `mobile-2570-v7`
+- ย้อนกลับมาเวอร์ชันนี้: GitHub commit `9d0066c` (ประวัติ repo `vavasnsd/manaromwebsite`)
 
 ## ไฟล์
 | ไฟล์ | หน้าที่ |

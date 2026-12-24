@@ -18,16 +18,6 @@ button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
 .w{color:#fff}.blue{color:var(--blue)}.navy{color:var(--navy)}.gold{color:#A88B69}.brown{color:#A88B69}.tan{color:#CEB8A2}.dkt{color:var(--ink)}.sky{color:#8ED8F8}.gray{color:#58595B}.black{color:#000}
 .chev{width:calc(17 * var(--u));height:calc(30 * var(--u));fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* ---------- เอฟเฟคตอนแตะ: ม่านสีฟ้าเลื่อนลง ---------- */
-.fx{-webkit-tap-highlight-color:transparent;transition:transform .25s ease,filter .25s ease;isolation:isolate}
-.fx:not(.a){position:relative}
-.fx::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(58,169,245,.22);clip-path:inset(0 0 100% 0);transition:clip-path .3s ease;pointer-events:none}
-.fx.pressed::after{clip-path:inset(0 0 0 0)}
-.fx.pressed{transform:scale(.97)}
-.fx:focus-visible{outline:2px solid #0055A7;outline-offset:2px}
-.roll::after{background:#CDEDFC;z-index:-1}
-.dk::after,.br::after,.call::after,.menu::after{background:rgba(142,216,248,.3)}
-
 /* ---------- หัวเว็บ + สไลด์ ---------- */
 .hero{background:linear-gradient(#46BAEB 70%,#8FD4F3 70%)}
 .bar{background:#46BAEB}
@@ -64,7 +54,7 @@ h1.t,p.t{margin:0}
 .ring{display:block;width:calc(160 * var(--u));height:calc(160 * var(--u));margin:0 auto;border-radius:50%;box-shadow:0 0 calc(11 * var(--u)) calc(8 * var(--u)) rgba(55,191,246,.2)}
 .ring img{position:absolute;left:calc(-2 * var(--u));top:calc(-2 * var(--u));width:calc(164 * var(--u));height:calc(164 * var(--u))}
 .scirc b{display:block;margin-top:calc(17 * var(--u));font-size:calc(40 * var(--u));line-height:calc(50 * var(--u));white-space:nowrap}
-.scirc.pressed .ring{transform:scale(.94)}.scirc.pressed .ring::after{clip-path:inset(0)}
+
 .age-intro,.agecard{border-radius:calc(30 * var(--u)) calc(80 * var(--u)) calc(30 * var(--u)) calc(30 * var(--u))}
 .age-intro{background:#33BDF1}
 .agecard{overflow:hidden}
@@ -156,15 +146,6 @@ address .k{display:inline-block;width:calc(148 * var(--u))}
 details[open] p{animation:up .3s ease both}
 #nav:not([hidden]){animation:slide .3s ease both}
 @keyframes slide{from{translate:100% 0}to{translate:0 0}}
-/* เอาเมาส์ชี้ (ตอนดูในคอม) */
-@media (hover:hover){
-  .fx:hover::after{clip-path:inset(0)}
-  .fx:hover .chev{translate:4px 0}
-  .qcard:hover,.pill:hover,.more:hover,.call:hover,.soc:hover,.agecard:hover{translate:0 -3px}
-  .scirc:hover .ring{translate:0 -4px}.scirc:hover .ring::after{clip-path:inset(0)}
-  .fx,.ring{transition:transform .25s ease,translate .25s ease}
-  .car{cursor:grab}
-}
 .car.drag{scroll-snap-type:none;cursor:grabbing}
 
 /* ---------- น้องใจดี ---------- */
@@ -203,3 +184,123 @@ details[open] p{animation:up .3s ease both}
 p a{border-radius:4px;transition:background-color .25s ease}
 p a:active,p a:hover{background-color:#C9EAFB;color:#113C80}
 .jd-main:active{scale:.9}
+
+/* ========== เอฟเฟคชุด 2 · ต่อยอดจากหน้าแรกตัวจริง (index-2570) ========== */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+.fx,.ring{-webkit-tap-highlight-color:transparent}
+.fx{transition:transform .3s var(--ease),translate .3s var(--ease),box-shadow .35s var(--ease),background-color .35s var(--ease),filter .3s var(--ease)}
+.fx:not(.a){position:relative}
+.fx:focus-visible{outline:2px solid #0055A7;outline-offset:2px}
+.fx.pressed{transform:scale(.97);transition-duration:.15s}
+
+/* การ์ดบริการด่วน: เด้งขึ้นทีละใบ · ไอคอนลอย · แตะ = ฟ้าอ่อนค่อยๆ ไหลลงคลุม */
+.qcard{isolation:isolate;overflow:hidden}
+.qcard::after{content:"";position:absolute;left:0;top:0;right:0;height:170%;z-index:-1;pointer-events:none;background:linear-gradient(#CDEDFC 45%,#E1F4FD 62%,rgba(225,244,253,0));transform:translateY(-101%);transition:transform .55s var(--ease)}
+.qcard.pressed::after{transform:translateY(0)}
+.qcard>img{animation:float 3s ease-in-out infinite;transition:scale .35s var(--spring),rotate .35s var(--spring)}
+.qcard:nth-child(2)>img{animation-delay:-.75s}.qcard:nth-child(3)>img{animation-delay:-1.5s}.qcard:nth-child(4)>img{animation-delay:-2.25s}
+.qcard.pressed>img{scale:1.12;rotate:-4deg}
+.qlabel{transition:color .35s}.qcard.pressed .qlabel{color:#113C80}
+@keyframes float{50%{translate:0 calc(-9 * var(--u))}}
+.qcard.rv.in{animation:pop .55s var(--spring) both}
+@keyframes pop{from{opacity:0;translate:0 24px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+
+/* ปุ่มบริการวงกลม: กลายเป็นฟ้า ไอคอนขาว แล้วเด้ง */
+.scirc{-webkit-tap-highlight-color:transparent}
+.ring{position:relative;transition:scale .3s var(--ease),box-shadow .35s}
+.ring .on-ic{opacity:0}.ring img{transition:opacity .3s}
+.scirc b{transition:color .3s}
+.scirc.pressed .ring{scale:1.08;box-shadow:0 calc(12 * var(--u)) calc(28 * var(--u)) rgba(58,169,245,.45)}
+.scirc.pressed .on-ic{opacity:1}.scirc.pressed b{color:#0055A7}
+.scirc.pressed .ring img{animation:bounce .5s var(--ease)}
+@keyframes bounce{40%{translate:0 -6px}70%{translate:0 1px}}
+
+/* การ์ดตามวัย: ยกขึ้น ภาพซูม ป้ายเข้มขึ้น */
+.agecard>img{transition:scale .6s var(--ease)}
+.agelab{transition:background-color .35s}
+.agecard.pressed>img{scale:1.08}.agecard.pressed .agelab{background:#1E9FD8}
+.agecard.pressed{box-shadow:0 calc(30 * var(--u)) calc(50 * var(--u)) calc(-20 * var(--u)) rgba(17,60,128,.5)}
+
+/* ปุ่มเม็ด: สีฟ้าวิ่งจากซ้ายไปขวา */
+.pill{isolation:isolate;overflow:hidden}
+.pill::before{content:"";position:absolute;inset:0;z-index:-1;background:#BFEBFB;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.pill.pressed::before{transform:scaleX(1)}
+.pill.pressed{color:#113C80}
+.chev{transition:translate .3s var(--ease)}
+.pressed .chev{translate:5px 0}
+
+/* ปุ่มโทร / ดูทั้งหมด: แสงวิ่งผ่าน ลูกศรขยับ โทรศัพท์สั่น */
+.call,.more{overflow:hidden}
+.call::after,.more::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);pointer-events:none}
+.call.pressed::after,.more.pressed::after{left:125%;transition:left .55s var(--ease)}
+.call.pressed,.more.pressed{box-shadow:0 10px 22px -10px rgba(5,49,71,.6);filter:brightness(1.08)}
+.call::before{content:"✆";margin-right:calc(18 * var(--u));font-weight:400}
+.call.pressed::before{animation:shake .5s ease-in-out}
+@keyframes shake{20%{rotate:-12deg}40%{rotate:10deg}60%{rotate:-7deg}80%{rotate:4deg}}
+.call::before{display:inline-block}
+
+/* โซเชียล: ลอยขึ้น เปลี่ยนเป็นสีแบรนด์ */
+.soc.pressed{translate:0 -5px;box-shadow:0 12px 20px -10px rgba(0,0,0,.55)}
+.soc[aria-label^="Facebook"].pressed{background:#1877F2}
+.soc[aria-label^="YouTube"].pressed{background:#FF0000}
+.soc[aria-label^="Instagram"].pressed{background:#C13584}
+.soc[aria-label^="TikTok"].pressed{background:#111}
+
+/* การ์ดเลื่อน / วิดีโอ */
+.card .pic img,.video>img{transition:scale .6s var(--ease)}
+.card.pressed .pic img,.video.pressed>img{scale:1.07}
+.card.pressed{box-shadow:inset 0 0 0 2px #3AA9F5}
+
+/* เมนู ท้ายเว็บ คำถาม ลิงก์ */
+#nav a.pressed,#nav .close.pressed{background:rgba(142,216,248,.2);padding-left:calc(34 * var(--u))}
+#nav .close.pressed{padding-left:0;rotate:90deg}
+.foot a.fx{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease),color .3s}
+.foot a.fx.pressed{color:#8ED8F8;background-size:100% 1px;transform:none}
+summary.fx{border-radius:12px;transition:background-color .3s,padding-left .3s var(--ease)}
+summary.fx.pressed{background:#E8F7FD;padding-left:10px;transform:none}
+.plus{transition:transform .35s var(--spring),background-color .3s}
+summary.pressed .plus{background:#D4EDFA}
+.ib.pressed,.menu.pressed,.jd-top.pressed{filter:brightness(1.12);transform:scale(.92)}
+
+/* เลื่อนมาเจอแล้วโผล่ */
+.rv.in{animation:up .5s var(--ease) both}
+
+/* หัวเว็บเล็กตามลงมา */
+.mini{position:fixed;top:0;left:50%;width:min(100vw,480px);height:56px;z-index:14;display:flex;align-items:center;justify-content:space-between;background:rgba(70,186,235,.94);box-shadow:0 8px 20px -12px rgba(5,49,71,.55);translate:-50% -110%;visibility:hidden;transition:translate .35s var(--ease),visibility .35s}
+.mini.show{translate:-50% 0;visibility:visible}
+.mini-logo{align-self:stretch;display:flex;align-items:center;background:#fff;padding:0 22px 0 14px;border-radius:0 0 34px 0}
+.mini-logo img{width:128px}
+.mini-menu{align-self:stretch;width:58px;background:#113C80;color:#fff;font-size:24px}
+
+/* น้องใจดี: ขยับแบบเว็บจริง + แผ่นเลื่อนขึ้นจากล่าง */
+.jd-main img{animation:jdbob 3.6s ease-in-out infinite}
+.jd-main:hover img,.jd-main.hi img{animation:jdwiggle .8s var(--ease)}
+@keyframes jdbob{50%{translate:0 -6px;rotate:-2deg}}
+@keyframes jdwiggle{25%{rotate:-8deg;scale:1.05}50%{rotate:7deg;scale:1.05}75%{rotate:-4deg}}
+.jd-scrim{position:fixed;inset:0;z-index:14;background:rgba(5,49,71,.4);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.jd-scrim.show{opacity:1;pointer-events:auto}
+@media (max-width:767px){
+  .jd-bubble{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:86dvh;border-radius:24px 24px 0 0;padding:24px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -16px 40px -20px rgba(5,49,71,.5);animation:sheet .35s var(--ease)}
+  .jd-bubble::before{content:"";position:absolute;top:9px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:#D5E6EF}
+  .jd-x{top:16px}
+}
+@keyframes sheet{from{translate:0 100%}}
+.jd-mood.pressed{translate:0 -4px}
+.jd-mood[aria-pressed="true"] svg{animation:bounce .5s var(--ease)}
+
+/* เอาเมาส์ชี้ (ดูในคอม) */
+@media (hover:hover){
+  .qcard:hover,.more:hover,.call:hover,.agecard:hover{translate:0 -4px}
+  .qcard:hover::after{transform:translateY(0)}.qcard:hover>img{scale:1.12}.qcard:hover .qlabel{color:#113C80}
+  .pill:hover{translate:0 -3px}.pill:hover::before{transform:scaleX(1)}
+  .scirc:hover .ring{scale:1.08}.scirc:hover .on-ic{opacity:1}.scirc:hover b{color:#0055A7}
+  .agecard:hover>img,.video:hover>img,.card:hover .pic img{scale:1.07}.agecard:hover .agelab{background:#1E9FD8}
+  .call:hover::after,.more:hover::after{left:125%;transition:left .55s var(--ease)}
+  .soc:hover{translate:0 -5px}
+  .fx:hover .chev{translate:5px 0}
+  .foot a.fx:hover{color:#8ED8F8;background-size:100% 1px}
+  #nav a:hover,summary.fx:hover{background:rgba(142,216,248,.18)}
+  .car{cursor:grab}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+@media (max-width:767px){.jd:has(.jd-bubble:not([hidden])) .jd-row,.jd:has(.jd-bubble:not([hidden])) .jd-tip{visibility:hidden}}

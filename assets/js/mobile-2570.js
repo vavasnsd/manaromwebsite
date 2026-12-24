@@ -50,7 +50,7 @@
     var off;
     el.addEventListener('pointerdown', function () { clearTimeout(off); el.classList.add('pressed'); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) {
-      el.addEventListener(n, function () { off = setTimeout(function () { el.classList.remove('pressed'); }, n === 'pointerup' ? 350 : 0); });
+      el.addEventListener(n, function () { off = setTimeout(function () { el.classList.remove('pressed'); }, n === 'pointerup' ? 450 : 0); });
     });
   });
   // หน่วงนิดเดียวให้เห็นม่านสีก่อนเปลี่ยนหน้า
@@ -60,7 +60,7 @@
     if (a.target === '_blank' || /^(tel:|mailto:|#)/.test(a.getAttribute('href'))) return;
     e.preventDefault();
     a.classList.add('pressed');
-    setTimeout(function () { location.href = a.href; }, 280);
+    setTimeout(function () { location.href = a.href; }, 360);
   });
   addEventListener('pageshow', function () { $('.pressed').forEach(function (el) { el.classList.remove('pressed'); }); });
 
@@ -77,13 +77,14 @@
   var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!calm && 'IntersectionObserver' in window) {
+    var step = 0;
     var io = new IntersectionObserver(function (list) {
       list.forEach(function (en) {
         if (!en.isIntersecting) return;
-        var el = en.target; io.unobserve(el); el.classList.add('in');
+        var el = en.target; io.unobserve(el); el.style.animationDelay = (step++ % 4) * 80 + 'ms'; el.classList.add('in');
         el.addEventListener('animationend', function done(e) {
-          if (e.target !== el || e.animationName !== 'up') return;
-          el.classList.remove('rv', 'in'); el.removeEventListener('animationend', done);
+          if (e.target !== el || !/^(up|pop)$/.test(e.animationName)) return;
+          el.classList.remove('rv', 'in'); el.style.animationDelay = ''; el.removeEventListener('animationend', done);
         });
       });
     }, { threshold: 0.1 });
@@ -110,6 +111,7 @@
   var q = function (s) { return document.querySelector(s); };
   var bubble = q('#jd-bubble'), main = q('.jd-main'), text = q('.jd-text'), reply = q('.jd-reply'), tip = q('.jd-tip'), top = q('.jd-top');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, timer, i = 0;
+  var scrim = document.createElement('div'); scrim.className = 'jd-scrim'; document.body.appendChild(scrim);
   function type(t, done) {
     clearTimeout(timer);
     if (calm) { text.textContent = t; return; }
@@ -118,7 +120,7 @@
   }
   function rotate() { type(data.msgs[i % data.msgs.length], function () { timer = setTimeout(function () { i++; rotate(); }, 4200); }); }
   function open(show) {
-    bubble.hidden = !show; main.setAttribute('aria-expanded', show); tip.hidden = true; clearTimeout(timer);
+    bubble.hidden = !show; scrim.classList.toggle('show', show && matchMedia('(max-width: 767px)').matches); main.setAttribute('aria-expanded', show); tip.hidden = true; clearTimeout(timer);
     if (show && reply.hidden) rotate();
   }
   main.addEventListener('click', function () { open(bubble.hidden); });
@@ -154,4 +156,28 @@
   q('.jd-tip-t').addEventListener('click', function () { open(true); });
   addEventListener('scroll', function () { top.hidden = scrollY < 700; }, { passive: true });
   top.addEventListener('click', function () { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
+})();
+
+// หัวเว็บเล็กตามลงมา + คำถามที่พบบ่อยเลื่อนเปิดปิดนุ่มๆ
+(function () {
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mini = document.createElement('div'); mini.className = 'mini';
+  mini.innerHTML = '<a class="mini-logo" href="#" aria-label="กลับขึ้นบน"><img src="assets/img/mobile-2570/logo.svg" alt="โรงพยาบาลมนารมย์"></a><button type="button" class="mini-menu" aria-label="เปิดเมนู">☰</button>';
+  document.body.appendChild(mini);
+  mini.querySelector('button').addEventListener('click', function () { document.querySelector('.menu').click(); });
+  addEventListener('scroll', function () { mini.classList.toggle('show', scrollY > 340); }, { passive: true });
+  if (calm || !Element.prototype.animate) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.faq details'), function (d) {
+    var s = d.querySelector('summary'), anim;
+    s.addEventListener('click', function (e) {
+      e.preventDefault();
+      var from = d.offsetHeight, closing = d.open && d.dataset.closing !== '1';
+      if (anim) anim.cancel();
+      d.dataset.closing = closing ? '1' : '';
+      d.open = true; d.style.overflow = 'hidden';
+      var to = closing ? s.offsetHeight : d.scrollHeight;
+      anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      anim.onfinish = function () { if (closing) d.open = false; d.style.overflow = ''; d.dataset.closing = ''; };
+    });
+  });
 })();

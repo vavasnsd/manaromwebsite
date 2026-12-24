@@ -163,9 +163,9 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mini = document.createElement('div'); mini.className = 'mini';
   mini.innerHTML = '<a class="mini-logo" href="#" aria-label="กลับขึ้นบน"><img src="assets/img/mobile-2570/logo.svg" alt="โรงพยาบาลมนารมย์"></a>' +
-    '<a class="mini-ic fx" href="knowledge.html" aria-label="ค้นหา"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>' +
-    '<div class="mini-lang"><a class="on" href="mobile-2570.html" lang="th">TH</a><a href="en/index.html" lang="en">EN</a></div>' +
-    '<button type="button" class="mini-ic mini-menu fx" aria-label="เปิดเมนู"><i></i></button>';
+    '<a class="mini-ic fx" href="knowledge.html" aria-label="ค้นหา"><img src="assets/img/mobile-2570/search.svg" alt=""></a>' +
+    '<div class="mini-lang"><a href="mobile-2570.html" lang="th">TH</a><a class="en" href="en/index.html" lang="en">EN</a></div>' +
+    '<button type="button" class="mini-menu fx" aria-label="เปิดเมนู"><i></i></button>';
   document.body.appendChild(mini);
   Array.prototype.forEach.call(mini.querySelectorAll('.fx'), function (el) {
     el.addEventListener('pointerdown', function () { el.classList.add('pressed'); });

@@ -171,9 +171,13 @@
     el.addEventListener('pointerdown', function () { el.classList.add('pressed'); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, function () { setTimeout(function () { el.classList.remove('pressed'); }, 250); }); });
   });
-  mini.classList.toggle('show', scrollY > 12);
   mini.querySelector('.mini-menu').addEventListener('click', function () { document.querySelector('.menu').click(); });
-  addEventListener('scroll', function () { mini.classList.toggle('show', scrollY > 12); }, { passive: true });
+  // หัวเว็บอันเดียว ย่อทีละนิดตามระยะที่เลื่อน
+  var root = document.documentElement, wait = false;
+  function shrink() { wait = false; root.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / 160)).toFixed(4)); }
+  root.classList.add('onehead');
+  addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(shrink); } }, { passive: true });
+  shrink();
   if (calm || !Element.prototype.animate) return;
   Array.prototype.forEach.call(document.querySelectorAll('.faq details'), function (d) {
     var s = d.querySelector('summary'), anim;
@@ -202,8 +206,8 @@
     '<ul aria-live="polite"></ul>';
   document.body.appendChild(box);
   var form = box.querySelector('form'), input = box.querySelector('input'), list = box.querySelector('ul');
-  function close() { box.hidden = true; mini.classList.remove('hold'); input.value = ''; list.innerHTML = ''; input.blur(); }
-  function open() { box.hidden = false; mini.classList.add('hold'); input.focus(); }
+  function close() { box.hidden = true; input.value = ''; list.innerHTML = ''; input.blur(); }
+  function open() { box.hidden = false; input.focus(); }
   function find() {
     var q = input.value.trim().toLowerCase();
     list.innerHTML = '';

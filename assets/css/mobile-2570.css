@@ -304,3 +304,18 @@ summary.pressed .plus{background:#D4EDFA}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 @media (max-width:767px){.jd:has(.jd-bubble:not([hidden])) .jd-row,.jd:has(.jd-bubble:not([hidden])) .jd-tip{visibility:hidden}}
+
+/* ---------- แถบโทร + นัดหมายติดล่างจอ ---------- */
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.ctabar{position:fixed;left:50%;bottom:0;translate:-50% 0;width:min(100vw,480px);z-index:13;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -10px 24px -14px rgba(5,49,71,.35)}
+.ctabar-call,.ctabar-book{display:flex;align-items:center;justify-content:center;height:48px;border-radius:999px;overflow:hidden}
+.ctabar-call{flex:none;width:48px;background:#fff;color:#113C80;box-shadow:0 8px 18px -8px rgba(5,49,71,.4)}
+.ctabar-book{flex:1;gap:8px;background:#113C80;color:#fff;font-weight:600;font-size:16px;box-shadow:0 10px 22px -10px rgba(5,49,71,.55)}
+.ctabar-call svg,.ctabar-book svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.ctabar-book::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:35%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.ctabar-book.pressed::after{left:125%;transition:left .55s var(--ease)}
+.ctabar-book.pressed{background:#0C2E63}
+.ctabar-call.pressed{background:#D4EDFA}
+.ctabar-call.pressed svg{animation:shake .5s ease-in-out}
+.jd{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media (max-width:767px){.jd-bubble{z-index:2}.jd:has(.jd-bubble:not([hidden])){z-index:16}}

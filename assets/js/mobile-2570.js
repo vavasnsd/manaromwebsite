@@ -189,3 +189,39 @@
     });
   });
 })();
+
+/* ค้นหา: กดแว่นแล้วพิมพ์ได้เลย (ข้อมูลชุดเดียวกับหน้าเว็บเดิม) */
+(function () {
+  var mini = document.querySelector('.mini'), data = (window.MANAROM_SEARCH || {}).th || [];
+  if (!mini) return;
+  var OPEN = '.mini-ic, a[aria-label="ค้นหาบทความ"]';
+  var box = document.createElement('div');
+  box.className = 'sbar'; box.hidden = true;
+  box.innerHTML = '<form role="search" autocomplete="off"><input type="search" placeholder="ค้นหา" aria-label="ค้นหา" enterkeyhint="search">' +
+    '<button type="submit" aria-label="ค้นหา"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>' +
+    '<ul aria-live="polite"></ul>';
+  document.body.appendChild(box);
+  var form = box.querySelector('form'), input = box.querySelector('input'), list = box.querySelector('ul');
+  function close() { box.hidden = true; mini.classList.remove('hold'); input.value = ''; list.innerHTML = ''; input.blur(); }
+  function open() { box.hidden = false; mini.classList.add('hold'); input.focus(); }
+  function find() {
+    var q = input.value.trim().toLowerCase();
+    list.innerHTML = '';
+    if (!q) return;
+    var hits = data.filter(function (d) { return (d.t + ' ' + (d.k || '')).toLowerCase().indexOf(q) > -1; })
+      .sort(function (a, b) { return (b.t.toLowerCase().indexOf(q) > -1) - (a.t.toLowerCase().indexOf(q) > -1); }).slice(0, 8);
+    hits.forEach(function (d) {
+      var li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('small');
+      a.href = d.u; a.textContent = d.t; s.textContent = d.c; a.appendChild(s);
+      li.appendChild(a); list.appendChild(li);
+    });
+    if (!hits.length) { var no = document.createElement('li'); no.className = 'none'; no.textContent = 'ไม่พบ "' + input.value.trim() + '"'; list.appendChild(no); }
+  }
+  input.addEventListener('input', find);
+  form.addEventListener('submit', function (e) { e.preventDefault(); var a = list.querySelector('a'); if (a) location.href = a.href; });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest(OPEN)) { e.preventDefault(); e.stopPropagation(); if (box.hidden) open(); else close(); return; }
+    if (!box.hidden && !box.contains(e.target)) close();
+  }, true);
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+})();

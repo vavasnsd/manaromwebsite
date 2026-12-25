@@ -109,19 +109,36 @@
 (function () {
   var data = JSON.parse(document.getElementById('jd-data').textContent);
   var q = function (s) { return document.querySelector(s); };
-  var bubble = q('#jd-bubble'), main = q('.jd-main'), text = q('.jd-text'), tip = q('.jd-tip'), top = q('.jd-top');
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, timer, i = 0;
+  var bubble = q('#jd-bubble'), main = q('.jd-main'), text = q('.jd-text'), tip = q('.jd-tip'), top = q('.jd-top'), hello = q('.jd-hi');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, timer, hiTimer, h = 0;
   var scrim = document.createElement('div'); scrim.className = 'jd-scrim'; document.body.appendChild(scrim);
-  function type(t, done) {
-    clearTimeout(timer);
-    if (calm) { text.textContent = t; return; }
-    var n = 0;
-    (function step() { text.textContent = t.slice(0, ++n); if (n < t.length) timer = setTimeout(step, 38); else if (done) done(); })();
+  // พิมพ์ทีละตัว (Array.from กันอีโมจิขาดครึ่ง) · เครื่องที่ปิดอนิเมชันจะเปลี่ยนข้อความทันที
+  function type(el, t, done) {
+    if (calm) { el.textContent = t; return setTimeout(done, 2000); }
+    var c = Array.from(t), n = 0, job = {};
+    (function step() { el.textContent = c.slice(0, ++n).join(''); job.id = setTimeout(n < c.length ? step : done, n < c.length ? 38 : 0); })();
+    return job;
   }
-  function rotate() { type(data.msgs[i % data.msgs.length], function () { timer = setTimeout(function () { i++; rotate(); }, 4200); }); }
+  function stop(job) { if (job) clearTimeout(job.id || job); }
+  // สุ่มให้ครบทุกข้อก่อนเริ่มรอบใหม่ และไม่ซ้ำกับข้อความก่อนหน้า (จำไว้แม้เปิดหน้าใหม่)
+  var deck = { bag: [], last: -1 };
+  try { var old = JSON.parse(localStorage.getItem('jd-deck')); if (old && Array.isArray(old.bag)) deck = old; } catch (e) {}
+  function draw() {
+    if (!deck.bag.length) {
+      deck.bag = data.msgs.map(function (_, k) { return k; });
+      for (var k = deck.bag.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)), x = deck.bag[k]; deck.bag[k] = deck.bag[r]; deck.bag[r] = x; }
+      if (deck.bag[0] === deck.last) deck.bag.push(deck.bag.shift());
+    }
+    deck.last = deck.bag.shift();
+    try { localStorage.setItem('jd-deck', JSON.stringify(deck)); } catch (e) {}
+    return data.msgs[deck.last] || data.msgs[0];
+  }
+  function rotate() { timer = type(text, draw(), function () { timer = setTimeout(rotate, 4200); }); }
+  // คำทักทายในป้าย วน 1→4
+  function greet() { hiTimer = type(hello, data.hi[h % data.hi.length], function () { hiTimer = setTimeout(function () { h++; greet(); }, 3200); }); }
   function open(show) {
-    bubble.hidden = !show; scrim.classList.toggle('show', show && matchMedia('(max-width: 767px)').matches); main.setAttribute('aria-expanded', show); tip.hidden = show; clearTimeout(timer);
-    if (show) rotate();
+    bubble.hidden = !show; scrim.classList.toggle('show', show && matchMedia('(max-width: 767px)').matches); main.setAttribute('aria-expanded', show); tip.hidden = show; stop(timer); stop(hiTimer);
+    if (show) rotate(); else greet();
   }
   main.addEventListener('click', function () { open(bubble.hidden); });
   q('.jd-x').addEventListener('click', function () { open(false); main.focus(); });
@@ -130,6 +147,7 @@
 
   // ป้ายชวนคุย ขึ้นทุกครั้งที่เปิดหน้า และค้างไว้ตอนเลื่อน
   tip.hidden = false;
+  greet();
   q('.jd-tip-t').addEventListener('click', function () { open(true); });
   addEventListener('scroll', function () { top.hidden = scrollY < 700; }, { passive: true });
   top.addEventListener('click', function () { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });

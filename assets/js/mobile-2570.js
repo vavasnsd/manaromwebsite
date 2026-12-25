@@ -110,7 +110,7 @@
   var data = JSON.parse(document.getElementById('jd-data').textContent);
   var q = function (s) { return document.querySelector(s); };
   var bubble = q('#jd-bubble'), main = q('.jd-main'), text = q('.jd-text'), tip = q('.jd-tip'), top = q('.jd-top'), hello = q('.jd-typed');
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, timer, hiTimer, h = 0;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, timer, hiTimer, again = 2;
   var scrim = document.createElement('div'); scrim.className = 'jd-scrim'; document.body.appendChild(scrim);
   // พิมพ์ทีละตัว (Array.from กันอีโมจิขาดครึ่ง) · เครื่องที่ปิดอนิเมชันจะเปลี่ยนข้อความทันที
   function type(el, t, done) {
@@ -134,20 +134,30 @@
     return data.msgs[deck.last] || data.msgs[0];
   }
   function rotate() { timer = type(text, draw(), function () { timer = setTimeout(rotate, 4200); }); }
-  // คำทักทายในป้าย วน 1→4
-  function greet() { var t = data.hi[h % data.hi.length]; hello.parentNode.setAttribute('data-full', t); hiTimer = type(hello, t, function () { hiTimer = setTimeout(function () { h++; greet(); }, 3200); }); }
+  // คำทักทายในป้าย: พิมพ์ครบแล้วจางหาย · ถ้าไม่มีการกด อีก 1 นาทีกลับมา (ไม่เกิน 2 ครั้ง)
+  function greet(k) {
+    var t = data.hi[k];
+    hello.parentNode.setAttribute('data-full', t);
+    hiTimer = type(hello, t, function () { hiTimer = setTimeout(function () { if (k + 1 < data.hi.length) greet(k + 1); else fade(); }, 3200); });
+  }
+  function hail() { tip.classList.remove('out'); tip.hidden = false; greet(0); }
+  function fade() {
+    tip.classList.add('out');
+    hiTimer = setTimeout(function () { tip.hidden = true; if (again > 0) { again--; hiTimer = setTimeout(hail, 60000); } }, 400);
+  }
+  function quiet() { stop(hiTimer); again = 0; tip.hidden = true; }
   function open(show) {
-    bubble.hidden = !show; scrim.classList.toggle('show', show && matchMedia('(max-width: 767px)').matches); main.setAttribute('aria-expanded', show); tip.hidden = show; stop(timer); stop(hiTimer);
-    if (show) rotate(); else greet();
+    bubble.hidden = !show; scrim.classList.toggle('show', show && matchMedia('(max-width: 767px)').matches); main.setAttribute('aria-expanded', show); stop(timer); quiet();
+    if (show) rotate();
   }
   main.addEventListener('click', function () { open(bubble.hidden); });
   q('.jd-x').addEventListener('click', function () { open(false); main.focus(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !bubble.hidden) open(false); });
   document.addEventListener('pointerdown', function (e) { if (!bubble.hidden && !q('.jd').contains(e.target)) open(false); });
 
-  // ป้ายชวนคุย ขึ้นทุกครั้งที่เปิดหน้า และค้างไว้ตอนเลื่อน
-  tip.hidden = false;
-  greet();
+  // ป้ายชวนคุย ขึ้นทุกครั้งที่เปิดหน้า · กดกากบาทหรือกดน้องใจดีแล้วหยุด
+  hail();
+  q('.jd-tip-x').addEventListener('click', quiet);
   q('.jd-tip-t').addEventListener('click', function () { open(true); });
   addEventListener('scroll', function () { top.hidden = scrollY < 700; }, { passive: true });
   top.addEventListener('click', function () { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });

@@ -345,3 +345,9 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .sbar li a:active{background:#D4EDFA}
 .sbar small{display:block;font-size:12px;color:#113C80}
 .sbar .none{padding:14px 18px;font-size:14px;color:#6B7280}
+
+/* v11 น้องใจดี: เหลือ 2 ปุ่ม จัดเป็นช่องเท่ากัน */
+.jd-menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.jd-menu a{flex-direction:column;justify-content:center;gap:8px;min-height:104px;padding:14px 8px;border-radius:16px;border:1.5px solid #D4EDFA;font-size:14px;line-height:1.4;text-align:center}
+.jd .jd-menu svg{width:30px;height:30px}
+.jd-text{min-height:3em}

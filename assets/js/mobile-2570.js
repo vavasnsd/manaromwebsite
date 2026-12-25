@@ -109,7 +109,7 @@
 (function () {
   var data = JSON.parse(document.getElementById('jd-data').textContent);
   var q = function (s) { return document.querySelector(s); };
-  var bubble = q('#jd-bubble'), main = q('.jd-main'), text = q('.jd-text'), reply = q('.jd-reply'), tip = q('.jd-tip'), top = q('.jd-top');
+  var bubble = q('#jd-bubble'), main = q('.jd-main'), text = q('.jd-text'), tip = q('.jd-tip'), top = q('.jd-top');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, timer, i = 0;
   var scrim = document.createElement('div'); scrim.className = 'jd-scrim'; document.body.appendChild(scrim);
   function type(t, done) {
@@ -120,39 +120,16 @@
   }
   function rotate() { type(data.msgs[i % data.msgs.length], function () { timer = setTimeout(function () { i++; rotate(); }, 4200); }); }
   function open(show) {
-    bubble.hidden = !show; scrim.classList.toggle('show', show && matchMedia('(max-width: 767px)').matches); main.setAttribute('aria-expanded', show); tip.hidden = true; clearTimeout(timer);
-    if (show && reply.hidden) rotate();
+    bubble.hidden = !show; scrim.classList.toggle('show', show && matchMedia('(max-width: 767px)').matches); main.setAttribute('aria-expanded', show); tip.hidden = show; clearTimeout(timer);
+    if (show) rotate();
   }
   main.addEventListener('click', function () { open(bubble.hidden); });
   q('.jd-x').addEventListener('click', function () { open(false); main.focus(); });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && !bubble.hidden) open(false); });
   document.addEventListener('pointerdown', function (e) { if (!bubble.hidden && !q('.jd').contains(e.target)) open(false); });
 
-  function link(a, label, ext) {
-    var el = document.createElement('a'); el.href = a; el.textContent = label;
-    if (ext) { el.target = '_blank'; el.rel = 'noopener'; }
-    reply.appendChild(el);
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('.jd-mood'), function (b) {
-    b.addEventListener('click', function () {
-      var m = data.moods.filter(function (x) { return x.key === b.getAttribute('data-mood'); })[0];
-      if (!m) return;
-      Array.prototype.forEach.call(document.querySelectorAll('.jd-mood'), function (o) { o.setAttribute('aria-pressed', o === b); });
-      type(m.msg);
-      reply.textContent = 'น้องใจดีแนะนำ:';
-      link(m.articles[0].u, m.articles[0].t + ' ↗', true);
-      if (m.extra) link(m.extra.u, m.extra.t + ' →');
-      link('knowledge.html', 'ดูบทความเพิ่มเติม →');
-      reply.hidden = false;
-    });
-  });
-
-  // ป้ายชวนคุยครั้งเดียว และปุ่มกลับขึ้นบน
-  var seen; try { seen = sessionStorage.getItem('jd-tip'); sessionStorage.setItem('jd-tip', '1'); } catch (e) {}
-  if (!seen) {
-    setTimeout(function () { if (bubble.hidden) tip.hidden = false; }, 3000);
-    setTimeout(function () { tip.hidden = true; }, 9000);
-  }
+  // ป้ายชวนคุย ขึ้นทุกครั้งที่เปิดหน้า และค้างไว้ตอนเลื่อน
+  tip.hidden = false;
   q('.jd-tip-t').addEventListener('click', function () { open(true); });
   addEventListener('scroll', function () { top.hidden = scrollY < 700; }, { passive: true });
   top.addEventListener('click', function () { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
@@ -164,7 +141,7 @@
   var mini = document.createElement('div'); mini.className = 'mini';
   mini.innerHTML = '<a class="mini-logo" href="#" aria-label="กลับขึ้นบน"><img src="assets/img/mobile-2570/logo.svg" alt="โรงพยาบาลมนารมย์"></a>' +
     '<a class="mini-ic fx" href="knowledge.html" aria-label="ค้นหา"><img src="assets/img/mobile-2570/search.svg" alt=""></a>' +
-    '<div class="mini-lang"><a href="mobile-2570.html" lang="th">TH</a><a class="en" href="en/index.html" lang="en">EN</a></div>' +
+    '<div class="mini-lang"><a href="mobile-2570.html" lang="th">TH</a><a class="en" aria-disabled="true" lang="en">EN</a></div>' +
     '<button type="button" class="mini-menu fx" aria-label="เปิดเมนู"><i></i></button>';
   document.body.appendChild(mini);
   Array.prototype.forEach.call(mini.querySelectorAll('.fx'), function (el) {

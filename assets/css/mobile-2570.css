@@ -352,5 +352,8 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 .jd .jd-menu svg{width:30px;height:30px}
 .jd-text{min-height:3em}
 
-/* v12 น้องใจดี: ป้ายทักทายกว้างคงที่ สูง 2 บรรทัด ไม่ขยับตอนพิมพ์ */
-.jd-tip-t{width:min(230px,calc(100vw - 110px));min-height:calc(3em + 18px);line-height:1.5;text-align:left}
+/* v13 น้องใจดี: ป้ายทักทายกว้างพอดีประโยค ไม่ขยับตอนพิมพ์ */
+.jd-tip-t{width:max-content;max-width:calc(100vw - 40px);line-height:1.5;text-align:left;white-space:pre-line}
+.jd-hi{display:block;position:relative}
+.jd-hi::before{content:attr(data-full);display:block;visibility:hidden}
+.jd-typed{position:absolute;inset:0}

@@ -109,7 +109,7 @@
 (function () {
   var data = JSON.parse(document.getElementById('jd-data').textContent);
   var q = function (s) { return document.querySelector(s); };
-  var bubble = q('#jd-bubble'), main = q('.jd-main'), text = q('.jd-text'), tip = q('.jd-tip'), top = q('.jd-top'), hello = q('.jd-hi');
+  var bubble = q('#jd-bubble'), main = q('.jd-main'), text = q('.jd-text'), tip = q('.jd-tip'), top = q('.jd-top'), hello = q('.jd-typed');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, timer, hiTimer, h = 0;
   var scrim = document.createElement('div'); scrim.className = 'jd-scrim'; document.body.appendChild(scrim);
   // พิมพ์ทีละตัว (Array.from กันอีโมจิขาดครึ่ง) · เครื่องที่ปิดอนิเมชันจะเปลี่ยนข้อความทันที
@@ -135,7 +135,7 @@
   }
   function rotate() { timer = type(text, draw(), function () { timer = setTimeout(rotate, 4200); }); }
   // คำทักทายในป้าย วน 1→4
-  function greet() { hiTimer = type(hello, data.hi[h % data.hi.length], function () { hiTimer = setTimeout(function () { h++; greet(); }, 3200); }); }
+  function greet() { var t = data.hi[h % data.hi.length]; hello.parentNode.setAttribute('data-full', t); hiTimer = type(hello, t, function () { hiTimer = setTimeout(function () { h++; greet(); }, 3200); }); }
   function open(show) {
     bubble.hidden = !show; scrim.classList.toggle('show', show && matchMedia('(max-width: 767px)').matches); main.setAttribute('aria-expanded', show); tip.hidden = show; stop(timer); stop(hiTimer);
     if (show) rotate(); else greet();

@@ -1,0 +1,62 @@
+/* หน้าลงทะเบียนผู้ป่วยใหม่ (มือถือ) ใช้กับ register-2570.html เท่านั้น */
+@font-face{font-family:'NT';font-weight:400;font-display:swap;src:url(../fonts/noto-sans-thai/noto-sans-thai-400.woff2) format('woff2')}
+@font-face{font-family:'NT';font-weight:500;font-display:swap;src:url(../fonts/noto-sans-thai/noto-sans-thai-500.woff2) format('woff2')}
+@font-face{font-family:'NT';font-weight:600;font-display:swap;src:url(../fonts/noto-sans-thai/noto-sans-thai-600.woff2) format('woff2')}
+@font-face{font-family:'NT';font-weight:700;font-display:swap;src:url(../fonts/noto-sans-thai/noto-sans-thai-700.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#E8F7FE}
+body{max-width:480px;margin:0 auto;font-family:'NT',sans-serif;color:#58595B;font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:#113C80}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:#46BAEB;display:flex;justify-content:space-between;align-items:stretch;height:64px}
+.logo{background:#fff;border-radius:0 0 34px 0;padding:14px 22px 14px 16px;display:flex}.logo img{height:36px}
+.menu{background:#113C80;width:62px;display:grid;place-content:center;gap:5px}.menu i{display:block;width:18px;height:2px;background:#fff}
+#nav{position:fixed;top:0;bottom:0;right:max(0px,calc(50vw - 240px));width:min(290px,80vw);z-index:20;background:#46BAEB;padding:18px 22px;overflow-y:auto}
+#nav a{display:block;color:#fff;text-decoration:none;padding:11px 6px;font-size:16px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.45)}
+#nav .em{font-weight:700;border:0}
+#nav .close{display:block;margin-left:auto;width:40px;height:40px;font-size:30px;line-height:1;color:#fff}
+.top{background:#46BAEB;color:#fff;padding:14px 20px 16px;border-radius:0 0 40px 0}h1{font-size:20px;line-height:1.35}
+.bar{display:flex;gap:5px;margin:14px 16px 0}.bar i{flex:1;height:6px;border-radius:9px;background:#fff;transition:background .35s}.bar i.on{background:#113C80}
+.count{margin:6px 16px 0;font-size:12px;color:#113C80;font-weight:600}
+main{overflow-x:clip}
+.step{animation:in .3s ease both}@keyframes in{from{opacity:0;translate:14px 0}}
+.card{margin:14px 14px 0;background:#fff;border-radius:20px;padding:18px 16px;box-shadow:0 8px 20px -14px rgba(17,60,128,.4)}
+h2{color:#113C80;font-size:17px;margin-bottom:8px}
+.f,legend{display:block;color:#113C80;font-weight:500;font-size:13px;margin-top:10px}
+fieldset{border:0;min-width:0}legend{margin-bottom:6px}
+.f input,.f select,.f textarea{display:block;width:100%;height:44px;margin-top:4px;border:1.5px solid #D4EDFA;border-radius:12px;background:#fff;padding:0 12px;font-size:16px;font-weight:400;color:#043146}
+.f textarea{height:auto;padding:8px 12px}
+input[type=date]{-webkit-appearance:none;appearance:none}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid #46BAEB;outline-offset:1px}
+.f input[aria-invalid=true]{border-color:#C0392B}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;border:1.5px solid #D4EDFA;border-radius:999px;padding:8px 14px;color:#113C80;font-size:13px;transition:background .25s}
+.chips input:checked+span{background:#113C80;border-color:#113C80;color:#fff}
+.chips input:focus-visible+span{outline:2px solid #46BAEB;outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:4px 0}.check input{width:20px;height:20px;flex:none;accent-color:#113C80}
+.hint{font-size:12.5px;margin-top:6px}
+.pn{margin-top:12px;font-weight:600;color:#46BAEB;font-size:13px}
+.add{display:block;width:100%;margin-top:12px;border:1.5px dashed #8DD8F7;border-radius:12px;padding:10px;color:#113C80;font-weight:500}
+.prep{list-style:none;counter-reset:n}
+.prep a[href^="tel:"]{white-space:nowrap}
+.prep li{counter-increment:n;position:relative;padding:9px 0 9px 22px;border-bottom:1px solid #E8F7FE}.prep li:last-child{border:0}
+.prep li::before{content:counter(n);position:absolute;left:0;color:#46BAEB;font-weight:700}
+.prep small{display:block;font-size:12.5px}
+.pdf{display:flex;justify-content:space-between;margin-top:8px;border:1.5px solid #D4EDFA;border-radius:14px;padding:12px 14px;text-decoration:none;font-weight:500}
+.demo{margin-top:12px;text-align:center;background:#E8F7FE;border-radius:12px;padding:8px;color:#113C80;font-weight:600}
+.more{margin:12px 16px 0;font-size:13px}
+.btns{display:flex;gap:10px;padding:14px 14px calc(22px + env(safe-area-inset-bottom,0px))}
+.btns button{height:50px;border-radius:999px;font-weight:600;font-size:15px}
+.back{width:104px;background:#fff!important;color:#113C80}
+.next,.save{flex:1;background:#113C80!important;color:#fff!important}
+.btns button:active,.add:active,.pdf:active{transform:scale(.97)}
+.rv{border-bottom:1px solid #E8F7FE;padding:9px 0}.rv:last-child{border:0}
+.rv div{display:flex;justify-content:space-between;gap:10px;color:#113C80;font-weight:600}
+.rv button{color:#113C80;font-weight:600;white-space:nowrap}
+.rv p{font-size:13px;overflow-wrap:anywhere}
+#msg{margin:12px 14px 0;text-align:center;background:#fff;border:2px solid #113C80;border-radius:14px;padding:12px;color:#113C80;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
